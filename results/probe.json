@@ -1,0 +1,282 @@
+{
+  "versions": {
+    "postgres": "PostgreSQL 16.14 (Debian 16.14-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "pgvector": "0.8.2"
+  },
+  "settings": {
+    "m": 16,
+    "ef_construction": 64,
+    "ef_search": [
+      200,
+      40
+    ],
+    "shuffle_seed": 1729,
+    "hnsw_seed_available": false,
+    "max_parallel_maintenance_workers": 0,
+    "maintenance_work_mem": "512MB"
+  },
+  "embedding_determinism": [
+    {
+      "label": "same batch, encoded twice",
+      "bitwise_identical": true,
+      "max_abs_diff": 0.0,
+      "blocking": true
+    },
+    {
+      "label": "different batch composition",
+      "bitwise_identical": false,
+      "max_abs_diff": 8.940696716308594e-08,
+      "blocking": false
+    }
+  ],
+  "graph_fingerprints": [
+    {
+      "index": "docs_a_hnsw",
+      "bytes": "117964800",
+      "sha256": "4158d9ac6b84eef6214f69a83ed08c103e55213325badc4a34487aee3b029153",
+      "sha256_header_masked": "97cb9c9d56adfb94eaa5eb8264ca8e3b84c96a14775509c90998e74b577c3069"
+    },
+    {
+      "index": "docs_b_hnsw",
+      "bytes": "117964800",
+      "sha256": "1bb1ba4f89d4e62dc055f8f0667ef1c46cceebf847be7e1176b24ef72ab212f1",
+      "sha256_header_masked": "9c49eff72eaebba63eabdf23f949a9d5c25ffea15a40cb9d076b3ccf2b53f33e"
+    },
+    {
+      "index": "docs_c_hnsw",
+      "bytes": "117964800",
+      "sha256": "2f266927c2236b8ab70db6b0a5d4fbc48afae77cb0c3393113ad1d868de8e35a",
+      "sha256_header_masked": "ced968f5a731692382be0e3ceef11ec94f86e2b57ebe0101ea7fdc5b8b68020f"
+    }
+  ],
+  "distinct_graphs": 3,
+  "null_control_clean": true,
+  "null_control_offenders": {},
+  "comparisons": [
+    {
+      "left": "a",
+      "right": "a2",
+      "arm": "lexical",
+      "ef_search": null,
+      "ndcg10_left": 0.05122046307592118,
+      "ndcg10_right": 0.05122046307592118,
+      "ndcg10_delta": 0.0,
+      "recall50_left": 0.06285640799529689,
+      "recall50_right": 0.06285640799529689,
+      "recall50_delta": 0.0,
+      "queries_top10_reordered": 0,
+      "queries_top10_membership_changed": 0,
+      "queries_total": 648
+    },
+    {
+      "left": "a",
+      "right": "a2",
+      "arm": "dense",
+      "ef_search": 200,
+      "ndcg10_left": 0.3998360567724789,
+      "ndcg10_right": 0.3998360567724789,
+      "ndcg10_delta": 0.0,
+      "recall50_left": 0.617303499826648,
+      "recall50_right": 0.617303499826648,
+      "recall50_delta": 0.0,
+      "queries_top10_reordered": 0,
+      "queries_top10_membership_changed": 0,
+      "queries_total": 648
+    },
+    {
+      "left": "a",
+      "right": "a2",
+      "arm": "hybrid",
+      "ef_search": 200,
+      "ndcg10_left": 0.3830445782422555,
+      "ndcg10_right": 0.3830445782422555,
+      "ndcg10_delta": 0.0,
+      "recall50_left": 0.6163947206771281,
+      "recall50_right": 0.6163947206771281,
+      "recall50_delta": 0.0,
+      "queries_top10_reordered": 0,
+      "queries_top10_membership_changed": 0,
+      "queries_total": 648
+    },
+    {
+      "left": "a",
+      "right": "a2",
+      "arm": "dense",
+      "ef_search": 40,
+      "ndcg10_left": 0.3870045893418238,
+      "ndcg10_right": 0.3870045893418238,
+      "ndcg10_delta": 0.0,
+      "recall50_left": 0.5756857682783608,
+      "recall50_right": 0.5756857682783608,
+      "recall50_delta": 0.0,
+      "queries_top10_reordered": 0,
+      "queries_top10_membership_changed": 0,
+      "queries_total": 648
+    },
+    {
+      "left": "a",
+      "right": "a2",
+      "arm": "hybrid",
+      "ef_search": 40,
+      "ndcg10_left": 0.37605177371728393,
+      "ndcg10_right": 0.37605177371728393,
+      "ndcg10_delta": 0.0,
+      "recall50_left": 0.5813589017292721,
+      "recall50_right": 0.5813589017292721,
+      "recall50_delta": 0.0,
+      "queries_top10_reordered": 0,
+      "queries_top10_membership_changed": 0,
+      "queries_total": 648
+    },
+    {
+      "left": "a",
+      "right": "b",
+      "arm": "lexical",
+      "ef_search": null,
+      "ndcg10_left": 0.05122046307592118,
+      "ndcg10_right": 0.05122046307592118,
+      "ndcg10_delta": 0.0,
+      "recall50_left": 0.06285640799529689,
+      "recall50_right": 0.06285640799529689,
+      "recall50_delta": 0.0,
+      "queries_top10_reordered": 0,
+      "queries_top10_membership_changed": 0,
+      "queries_total": 648
+    },
+    {
+      "left": "a",
+      "right": "b",
+      "arm": "dense",
+      "ef_search": 200,
+      "ndcg10_left": 0.3998360567724789,
+      "ndcg10_right": 0.3988623997453625,
+      "ndcg10_delta": -0.0009736570271164369,
+      "recall50_left": 0.617303499826648,
+      "recall50_right": 0.6157602899501048,
+      "recall50_delta": -0.0015432098765432167,
+      "queries_top10_reordered": 2,
+      "queries_top10_membership_changed": 2,
+      "queries_total": 648
+    },
+    {
+      "left": "a",
+      "right": "b",
+      "arm": "hybrid",
+      "ef_search": 200,
+      "ndcg10_left": 0.3830445782422555,
+      "ndcg10_right": 0.382379953924241,
+      "ndcg10_delta": -0.0006646243180145062,
+      "recall50_left": 0.6163947206771281,
+      "recall50_right": 0.6148515108005849,
+      "recall50_delta": -0.0015432098765432167,
+      "queries_top10_reordered": 2,
+      "queries_top10_membership_changed": 2,
+      "queries_total": 648
+    },
+    {
+      "left": "a",
+      "right": "b",
+      "arm": "dense",
+      "ef_search": 40,
+      "ndcg10_left": 0.3870045893418238,
+      "ndcg10_right": 0.38546517181856743,
+      "ndcg10_delta": -0.00153941752325637,
+      "recall50_left": 0.5756857682783608,
+      "recall50_right": 0.5732331668674261,
+      "recall50_delta": -0.0024526014109347294,
+      "queries_top10_reordered": 34,
+      "queries_top10_membership_changed": 34,
+      "queries_total": 648
+    },
+    {
+      "left": "a",
+      "right": "b",
+      "arm": "hybrid",
+      "ef_search": 40,
+      "ndcg10_left": 0.37605177371728393,
+      "ndcg10_right": 0.3750891173203178,
+      "ndcg10_delta": -0.0009626563969661328,
+      "recall50_left": 0.5813589017292721,
+      "recall50_right": 0.5786858417645455,
+      "recall50_delta": -0.002673059964726554,
+      "queries_top10_reordered": 32,
+      "queries_top10_membership_changed": 31,
+      "queries_total": 648
+    },
+    {
+      "left": "a",
+      "right": "c",
+      "arm": "lexical",
+      "ef_search": null,
+      "ndcg10_left": 0.05122046307592118,
+      "ndcg10_right": 0.05122046307592118,
+      "ndcg10_delta": 0.0,
+      "recall50_left": 0.06285640799529689,
+      "recall50_right": 0.06285640799529689,
+      "recall50_delta": 0.0,
+      "queries_top10_reordered": 0,
+      "queries_top10_membership_changed": 0,
+      "queries_total": 648
+    },
+    {
+      "left": "a",
+      "right": "c",
+      "arm": "dense",
+      "ef_search": 200,
+      "ndcg10_left": 0.3998360567724789,
+      "ndcg10_right": 0.3953727228807286,
+      "ndcg10_delta": -0.0044633338917502985,
+      "recall50_left": 0.617303499826648,
+      "recall50_right": 0.6117497814257074,
+      "recall50_delta": -0.005553718400940655,
+      "queries_top10_reordered": 46,
+      "queries_top10_membership_changed": 46,
+      "queries_total": 648
+    },
+    {
+      "left": "a",
+      "right": "c",
+      "arm": "hybrid",
+      "ef_search": 200,
+      "ndcg10_left": 0.3830445782422555,
+      "ndcg10_right": 0.37871812781333636,
+      "ndcg10_delta": -0.00432645042891916,
+      "recall50_left": 0.6163947206771281,
+      "recall50_right": 0.6108410022761874,
+      "recall50_delta": -0.005553718400940655,
+      "queries_top10_reordered": 48,
+      "queries_top10_membership_changed": 45,
+      "queries_total": 648
+    },
+    {
+      "left": "a",
+      "right": "c",
+      "arm": "dense",
+      "ef_search": 40,
+      "ndcg10_left": 0.3870045893418238,
+      "ndcg10_right": 0.38561123599814395,
+      "ndcg10_delta": -0.0013933533436798484,
+      "recall50_left": 0.5756857682783608,
+      "recall50_right": 0.5721621057269206,
+      "recall50_delta": -0.00352366255144021,
+      "queries_top10_reordered": 195,
+      "queries_top10_membership_changed": 195,
+      "queries_total": 648
+    },
+    {
+      "left": "a",
+      "right": "c",
+      "arm": "hybrid",
+      "ef_search": 40,
+      "ndcg10_left": 0.37605177371728393,
+      "ndcg10_right": 0.3727239300332572,
+      "ndcg10_delta": -0.003327843684026721,
+      "recall50_left": 0.5813589017292721,
+      "recall50_right": 0.5758290663383256,
+      "recall50_delta": -0.005529835390946425,
+      "queries_top10_reordered": 202,
+      "queries_top10_membership_changed": 195,
+      "queries_total": 648
+    }
+  ]
+}

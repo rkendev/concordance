@@ -100,6 +100,33 @@ def changed_queries(
     return out
 
 
+def graph_check() -> list[dict[str, str]]:
+    """Compare the graphs themselves, not only what they return.
+
+    Query results can agree while the graphs differ, so the structural question
+    is asked directly. Page headers are masked because pd_lsn and pd_checksum
+    move between builds whatever the graph contains.
+    """
+    fingerprints = [db.graph_fingerprint(f"docs_{build}_hnsw") for build in config.BUILDS]
+    print("\ngraph structure", flush=True)
+    for fingerprint in fingerprints:
+        print(
+            f"  {fingerprint['index']:<14} {fingerprint['bytes']:>10} bytes  "
+            f"masked sha256 {fingerprint['sha256_header_masked'][:16]}",
+            flush=True,
+        )
+    masked = {f["sha256_header_masked"] for f in fingerprints}
+    if len(masked) == 1:
+        print("  all three graphs are byte-identical once page headers are masked.", flush=True)
+    else:
+        print(
+            f"  {len(masked)} distinct graphs from {len(fingerprints)} builds: "
+            "construction does not reproduce a graph.",
+            flush=True,
+        )
+    return fingerprints
+
+
 def embedding_check() -> list[dict[str, object]]:
     from concordance.embed import check_embedding_determinism, load_model
 
@@ -164,6 +191,7 @@ def main() -> int:
         flush=True,
     )
 
+    graphs = graph_check()
     embedding = embedding_check()
 
     all_rows: list[Comparison] = []
@@ -198,7 +226,7 @@ def main() -> int:
         }
         for name, qids in offenders.items():
             print(f"  {name}: {qids[:20]}", flush=True)
-        _write(all_rows, embedding, versions, null_clean, offenders)
+        _write(all_rows, embedding, graphs, versions, null_clean, offenders)
         return 1
 
     print("\n  null control clean: the apparatus contributes zero.", flush=True)
@@ -211,7 +239,7 @@ def main() -> int:
         flush=True,
     )
 
-    _write(all_rows, embedding, versions, null_clean, {})
+    _write(all_rows, embedding, graphs, versions, null_clean, {})
     print(f"\nwritten to {config.RESULTS_DIR / 'probe.json'}", flush=True)
     return 0
 
@@ -219,6 +247,7 @@ def main() -> int:
 def _write(
     rows: list[Comparison],
     embedding: list[dict[str, object]],
+    graphs: list[dict[str, str]],
     versions: dict[str, str],
     null_clean: bool,
     offenders: dict[str, list[str]],
@@ -235,6 +264,8 @@ def _write(
             "maintenance_work_mem": "512MB",
         },
         "embedding_determinism": embedding,
+        "graph_fingerprints": graphs,
+        "distinct_graphs": len({g["sha256_header_masked"] for g in graphs}),
         "null_control_clean": null_clean,
         "null_control_offenders": offenders,
         "comparisons": [asdict(r) for r in rows],

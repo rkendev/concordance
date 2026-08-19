@@ -54,3 +54,54 @@ def server_versions() -> dict[str, str]:
 def ensure_extension() -> None:
     with connect() as conn, conn.cursor() as cur:
         cur.execute("CREATE EXTENSION IF NOT EXISTS vector")
+
+
+def graph_fingerprint(index_name: str) -> dict[str, str]:
+    """Hash an index's on-disk pages, so graph identity can be compared directly
+    rather than inferred from query results.
+
+    Two details matter. A CHECKPOINT has to run first: immediately after a build,
+    pages still sit in shared buffers and the file on disk is incomplete, so
+    hashing it returns a value that changes on the next read. And each page's
+    first ten bytes hold pd_lsn and pd_checksum, which differ between builds
+    whatever the graph looks like, so a second hash masks them. Agreement
+    between builds on the masked hash is the structural claim; the full hash is
+    reported alongside it.
+    """
+    import hashlib
+
+    page = 8192
+    chunk = page * 512
+    full = hashlib.sha256()
+    masked = hashlib.sha256()
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute("CHECKPOINT")
+        cur.execute("SELECT pg_relation_filepath(%s)", (index_name,))
+        row = cur.fetchone()
+        if row is None or row[0] is None:
+            raise SystemExit(f"no file path for index {index_name}")
+        path = str(row[0])
+        cur.execute("SELECT size FROM pg_stat_file(%s)", (path,))
+        row = cur.fetchone()
+        size = int(row[0]) if row else 0
+
+        offset = 0
+        while offset < size:
+            length = min(chunk, size - offset)
+            cur.execute("SELECT pg_read_binary_file(%s, %s, %s)", (path, offset, length))
+            row = cur.fetchone()
+            if row is None:
+                break
+            data = bytes(row[0])
+            full.update(data)
+            for start in range(0, len(data), page):
+                block = bytearray(data[start : start + page])
+                block[0:10] = b"\x00" * 10
+                masked.update(block)
+            offset += length
+    return {
+        "index": index_name,
+        "bytes": str(size),
+        "sha256": full.hexdigest(),
+        "sha256_header_masked": masked.hexdigest(),
+    }
