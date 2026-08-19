@@ -1,0 +1,35 @@
+# Dedicated Postgres for the determinism probe.
+#
+# Isolated from the other Postgres containers on this host on purpose: a probe
+# that shares a server with unrelated write traffic is measuring that traffic.
+# Port 5437 was free; 5432, 5434, 5435, 5436 and 15432 are taken.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: concordance-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT}:5432"
+    shm_size: 256mb
+    command:
+      # Pinned for reproducibility. A parallel HNSW build assigns tuples to
+      # workers racily, so it is a second nondeterminism source stacked on the
+      # one being measured. maintenance_work_mem is sized so the build never
+      # spills; spilling changes the graph.
+      - postgres
+      - -c
+      - max_parallel_maintenance_workers=0
+      - -c
+      - maintenance_work_mem=512MB
+      - -c
+      - max_parallel_workers_per_gather=0
+      - -c
+      - shared_buffers=256MB
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 5s
+      retries: 30

@@ -1,0 +1,76 @@
+{
+  "total": 2417,
+  "share": 0.041962,
+  "bands": [
+    {
+      "band": "d0",
+      "docs": 5760,
+      "word_range": "1-44",
+      "truncated": 0,
+      "share": 0.0
+    },
+    {
+      "band": "d1",
+      "docs": 5760,
+      "word_range": "44-52",
+      "truncated": 1,
+      "share": 0.000174
+    },
+    {
+      "band": "d2",
+      "docs": 5760,
+      "word_range": "52-62",
+      "truncated": 1,
+      "share": 0.000174
+    },
+    {
+      "band": "d3",
+      "docs": 5760,
+      "word_range": "62-74",
+      "truncated": 2,
+      "share": 0.000347
+    },
+    {
+      "band": "d4",
+      "docs": 5760,
+      "word_range": "74-91",
+      "truncated": 10,
+      "share": 0.001736
+    },
+    {
+      "band": "d5",
+      "docs": 5760,
+      "word_range": "91-112",
+      "truncated": 13,
+      "share": 0.002257
+    },
+    {
+      "band": "d6",
+      "docs": 5760,
+      "word_range": "112-141",
+      "truncated": 21,
+      "share": 0.003646
+    },
+    {
+      "band": "d7",
+      "docs": 5760,
+      "word_range": "141-185",
+      "truncated": 37,
+      "share": 0.006424
+    },
+    {
+      "band": "d8",
+      "docs": 5760,
+      "word_range": "185-270",
+      "truncated": 48,
+      "share": 0.008333
+    },
+    {
+      "band": "d9",
+      "docs": 5760,
+      "word_range": "270-2973",
+      "truncated": 2284,
+      "share": 0.396528
+    }
+  ]
+}

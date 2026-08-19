@@ -1,0 +1,59 @@
+[project]
+name = "concordance"
+version = "0.1.0"
+description = "Retrieval measurement harness and index-construction determinism probe"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "psycopg[binary]>=3.2",
+    "sentence-transformers>=3.0",
+    "torch>=2.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.11",
+    "pre-commit>=3.8",
+    "pytest>=8.3",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/concordance"]
+
+# Torch from the CPU index. The default PyPI linux wheel carries CUDA and is
+# roughly 2.5 GB, which buys nothing on a host with no GPU.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["src", "tests"]
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["sentence_transformers.*", "torch.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: needs a live database or the embedding model (deselected in CI)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
