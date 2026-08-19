@@ -238,3 +238,13 @@ python3 scripts/verify_top10_changes.py
 
 `make eval` recomputes the aggregates from stored run files and never re-runs
 retrieval.
+
+## What this does not settle
+
+These numbers are usable, and they show that section 2 of the measurement
+contract is underspecified. Insertion-order variance sits above every reading of
+a three-sigma threshold derived from the randomness-only pair, so the definition
+of a clean rebuild decides whether the gate fires on ordinary reindexes. Nothing
+is frozen on the strength of a single pair.
+
+`CONTRACT_STATUS.md` lists the seven open items and the T002 scope.

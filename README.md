@@ -10,6 +10,8 @@ headline claim passes for free, and every legitimate reindex blocks. So the gate
 does not get built until the number exists.
 
 `FINDINGS.md` holds the answer and the numbers behind it.
+`CONTRACT_STATUS.md` records why the measurement contract is not frozen yet and
+what has to be decided first.
 
 ## What it does
 
